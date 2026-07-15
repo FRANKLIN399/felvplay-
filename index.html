@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FelvPlay — Tienda</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,900;1,700;1,900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Scanline overlay -->
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!--  NAVBAR  -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <!-- Hexágono exterior -->
+          <polygon points="16,2 30,10 30,22 16,30 2,22 2,10"
+                  fill="none" stroke="#f4511e" stroke-width="1.5"/>
+          <!-- Hexágono interior -->
+          <polygon points="16,7 25,12 25,20 16,25 7,20 7,12"
+                  fill="#f4511e" opacity="0.15"/>
+          <!-- Letra F -->
+          <path d="M10 10 V22 M10 10 H15 M10 16 H14"
+                stroke="#fff" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Letra V -->
+          <path d="M17 10 L20 22 L23 10"
+                stroke="#f4511e" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Felv<em>Play</em></span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#inicio" class="nav-link">Inicio</a></li>
+        <li><a href="#plataformas" class="nav-link">Plataformas</a></li>
+        <li><a href="#contacto" class="nav-link">Contacto</a></li>
+      </ul>
+
+      <button class="hamburger" id="hamburger" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!--  HERO  -->
+  <section class="hero" id="inicio">
+    <!-- BG layers -->
+    <div class="hero-bg">
+      <div class="hbg-grid"></div>
+      <div class="hbg-glow g1"></div>
+      <div class="hbg-glow g2"></div>
+      <div class="hbg-glow g3"></div>
+      <div class="hbg-lines"></div>
+    </div>
+
+    <div class="container hero-container">
+      <div class="hero-left">
+        <div class="hero-tag">
+          <span class="tag-bar"></span>
+          TODO EL STREAMING EN UN SOLO LUGAR
+        </div>
+        <h1 class="hero-title">
+          <span class="ht-top">TU UNIVERSO</span>
+          <span class="ht-mid">DE <em class="neon-red">ENTRE&shy;TENI&shy;MIENTO</em></span>
+          <span class="ht-bot">SIN LÍMITES</span>
+        </h1>
+        <p class="hero-sub">
+          Accede a Netflix, Disney+, Prime Video, HBO Max y más plataformas con precios exclusivos. Sin compromisos, sin complicaciones.
+        </p>
+        <div class="hero-btns">
+          <a href="#plataformas" class="btn-ghost-neon">EXPLORAR PLATAFORMAS</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="movie-frame">
+          <!-- Esquinas decorativas -->
+          <div class="mf-corner tl"></div>
+          <div class="mf-corner tr"></div>
+          <div class="mf-corner bl"></div>
+          <div class="mf-corner br"></div>
+
+          <!-- Imagen -->
+          <div class="mf-img-wrap" id="tvPosterWrap">
+            <img class="mf-img" id="tvPosterImg" src="" alt="" />
+            <div class="mf-img-fade"></div>
+          </div>
+
+          <!-- Loading -->
+          <div class="mf-loading" id="tvLoading">
+            <div class="tv-spinner"></div>
+          </div>
+
+          <!-- Info superpuesta abajo -->
+          <div class="mf-info">
+            <div class="mf-label">EN CARTELERA</div>
+            <div class="mf-title" id="tvTitle">Cargando...</div>
+            <div class="mf-meta">
+              <span class="mf-genre" id="tvGenre">—</span>
+              <span class="mf-sep">·</span>
+              <span class="mf-score" id="tvScore">—</span>
+              <span class="mf-stars" id="tvStars">★★★★★</span>
+            </div>
+            <div class="mf-progress">
+              <div class="mf-progress-fill" id="tvProgressFill"></div>
+            </div>
+          </div>
+
+          <!-- Dots navegación -->
+          <div class="mf-dots" id="tvDots"></div>
+
+          <!-- Línea superior neón -->
+          <div class="mf-top-line"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--  PLATAFORMAS  -->
+  <section class="platforms" id="plataformas">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-eyebrow">// CATÁLOGO</p>
+        <h2 class="sec-title">TODAS LAS<br /><span class="neon-red">PLATAFORMAS</span><br />QUE AMAS</h2>
+        <p class="sec-desc">Precios exclusivos para acceder al mejor contenido del mundo.</p>
+      </div>
+
+        <div class="container">
+          <div class="pcards" id="products-container"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contact" id="contacto">
+    <div class="contact-bg">
+      <div class="cbg-glow"></div>
+      <div class="cbg-grid"></div>
+    </div>
+    <div class="container">
+      <div class="contact-box">
+        <div class="cb-left">
+          <p class="sec-eyebrow">// CONTACTO</p>
+          <h2 class="sec-title" style="text-align:left">ACTIVA TU<br /><span class="neon-red">PLAN HOY</span></h2>
+          <p>Nuestro equipo te ayudara a resolver cualquier duda y activar tu acceso en minutos.</p>
+          <ul class="contact-list">
+            <li><span class="cl-dot"></span> Colombia · Latinoamérica</li>
+            <li><span class="cl-dot"></span> Soporte todos los días</li>
+          </ul>
+        </div>
+        <div class="cb-right">
+          <a href="https://wa.link/2w6ch7" class="btn-wa" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            CONTACTAR POR WHATSAPP
+          </a>
+          <div class="cb-or">-------------- correo --------------</div>
+          <a href="mailto:felvplay@gmail.com" class="btn-email-neon">felvplay@gmail.com →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTON FLOTANTE WHATSAPP -->
+  <a
+  href="https://wa.link/obmqra"
+  class="whatsapp-float"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="chat por whatsapp"
+  >
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M19.11 17.21c-.27-.13-1.6-.79-1.85-.88-.25-.09-.43-.13-.61.13-.18.27-.7.88-.86 1.06-.16.18-.31.2-.58.07-.27-.13-1.12-.41-2.14-1.31-.79-.7-1.32-1.56-1.48-1.82-.16-.27-.02-.41.11-.55.12-.12.27-.31.4-.47.13-.16.18-.27.27-.45.09-.18.04-.34-.02-.47-.07-.13-.61-1.47-.84-2.01-.22-.53-.44-.46-.61-.47h-.52c-.18 0-.47.07-.72.34-.25.27-.95.93-.95 2.27s.97 2.63 1.11 2.81c.13.18 1.91 2.92 4.63 4.09.65.28 1.16.45 1.56.57.66.21 1.26.18 1.73.11.53-.08 1.6-.65 1.83-1.28.22-.63.22-1.17.16-1.28-.07-.11-.25-.18-.52-.31z"/>
+    <path d="M16.03 3C8.84 3 3 8.74 3 15.82c0 2.5.73 4.9 2.11 6.96L3.73 29l6.41-1.34a13.14 13.14 0 0 0 5.89 1.4h.01c7.19 0 13.03-5.74 13.03-12.82C29.06 8.74 23.22 3 16.03 3zm0 23.9h-.01a10.9 10.9 0 0 1-5.56-1.52l-.4-.24-3.8.79.81-3.7-.26-.38a10.62 10.62 0 0 1-1.67-5.71c0-5.88 4.88-10.66 10.89-10.66 6 0 10.89 4.78 10.89 10.66 0 5.88-4.89 10.66-10.89 10.66z"/>
+  </svg>
+  </a>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <!-- FIX: wrapper div so CSS grid targets correctly -->
+        <div class="footer-top-inner">
+          <div class="footer-brand">
+            <a href="#" class="logo footer-logo">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                <polygon points="16,2 30,10 30,22 16,30 2,22 2,10" fill="none" stroke="#f4511e" stroke-width="1.5"/>
+                <path d="M11 22L16 10L21 22" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M13 18H19" stroke="#f4511e" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span>FELV<em>PLAY</em></span>
+            </a>
+            <p>Tu plataforma de confianza para el mejor entretenimiento a precios accesibles en toda Latinoamérica.</p>
+            <div class="footer-social">
+              <a href="#" class="fsoc">x</a>
+              <a href="#" class="fsoc">ig</a>
+              <a href="#" class="fsoc">fb</a>
+              <a href="#" class="fsoc">yt</a>
+            </div>
+          </div>
+
+          <div class="footer-nav">
+            <div class="fn-col">
+              <h5>PLATAFORMAS</h5>
+              <a href="#plataformas">Mis productos</a>
+            </div>
+
+            <div class="fn-col">
+              <h5>SOPORTE</h5>
+              <a href="https://wa.link/5flqci">WhatsApp</a>
+              <a href="mailto:felvplay@gmail.com">Correo electrónico</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bar">
+        <p>© 2026 FelvPlay — Todos los derechos reservados.</p>
+        <div class="footer-bar-links">
+          <a href="##">F</a>
+          <a href="##">E</a>
+          <a href="##">L</a>
+          <a href="##">V</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>
