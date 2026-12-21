@@ -1388,3 +1388,17 @@ ul { list-style: none; }
   .mf-title { font-size: 0.9rem; }
   .footer-nav { grid-template-columns: 1fr; }
 }
+
+/* Aparecer al hacer scroll */
+@keyframes aparecer {
+  from { opacity: 0; translate: 0 60px; scale: 0.92; }
+  to   { opacity: 1; translate: 0 0;    scale: 1; }
+}
+
+@supports (animation-timeline: view()) {
+  .sec-head, .pcard, .contact-box {
+    animation: aparecer linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 80%;
+  }
+}
