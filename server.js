@@ -7,7 +7,7 @@ const app = express();
 const PORT = 3000;
 
 // Sirve tu frontend (index.html, css, js)
-app.use(express.static(__dirname));
+app.use(express.static('public'));
 
 // Ruta que usará tu frontend
 app.get('/api/movies/popular', async (req, res) => {
