@@ -142,11 +142,11 @@ document.querySelectorAll('.logo').forEach(logo => {
 
   // Mapa de IDs de género TMDB → etiqueta en español
   const GENRE_MAP = {
-    28: 'ACCIÓN', 12: 'AVENTURA', 16: 'ANIMACIÓN', 35: 'COMEDIA',
+    28: 'ACCION', 12: 'AVENTURA', 16: 'ANIMACION', 35: 'COMEDIA',
     80: 'CRIMEN', 99: 'DOCUMENTAL', 18: 'DRAMA', 10751: 'FAMILIA',
-    14: 'FANTASÍA', 36: 'HISTORIA', 27: 'TERROR', 10402: 'MÚSICA',
+    14: 'FANTASIA', 36: 'HISTORIA', 27: 'TERROR', 10402: 'MUSICA',
     9648: 'MISTERIO', 10749: 'ROMANCE', 878: 'SCI-FI', 10770: 'TV',
-    53: 'THRILLER', 10752: 'BÉLICA', 37: 'WESTERN',
+    53: 'THRILLER', 10752: 'BELICA', 37: 'WESTERN',
   };
 
   /* ── DOM ── */
@@ -258,7 +258,7 @@ document.querySelectorAll('.logo').forEach(logo => {
 
       const all = results.flatMap(r => r.results || []);
 
-      // Filtrar: solo los que tienen poster y puntuación
+      // Filtrar: solo los que tienen poster y puntuacion
       movies = all
         .filter(m => m.poster_path && m.vote_average > 0)
         .map(m => ({
@@ -317,7 +317,9 @@ if (window.innerWidth > 768) {
 }
 
 
-/* SUPABASE PRODUCTS (DINÁMICO) */
+/* ═══════════════════════════════════════
+   SUPABASE PRODUCTS (DINaMICO)
+════════════════════════════════════════ */
 
 const SUPABASE_URL = 'https://kafrkgqjmzbqwddmobzj.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_jaPaWpGxkYhXN_HHvKA3JA_L9DUQOg6';
@@ -326,7 +328,7 @@ const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 async function loadProducts() {
   const container = document.getElementById('products-container');
-  if (!container) return; // evita errores si no está la sección
+  if (!container) return; // evita errores si no está la seccion
 
   const { data, error } = await supabaseClient
     .from('products')
@@ -336,10 +338,7 @@ async function loadProducts() {
 
   if (error) {
   console.error('SUPABASE ERROR:', error);
-  container.innerHTML = `
-    <p>Error cargando productos:</p>
-    <pre>${error.message || 'Error desconocido'}</pre>
-  `;
+  container.innerHTML = '<p>No pudimos cargar los productos. Intenta más tarde.</p>';
   return;
 }
 
@@ -349,9 +348,19 @@ async function loadProducts() {
   activateTilt();
 }
 
+// Convierte texto de la base de datos en texto seguro para HTML
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
 function createCard(p) {
+  // Solo se aceptan colores en formato hexadecimal
+  const color = /^#[0-9a-f]{3,8}$/i.test(p.accent_color) ? p.accent_color : '#3b82f6';
+
   const features = (p.features || [])
-    .map(f => `<li>${f}</li>`)
+    .map(f => `<li>${escapeHtml(f)}</li>`)
     .join('');
 
   const title = `${p.name}${p.plan_type ? ` (${p.plan_type})` : ''}`;
@@ -361,20 +370,20 @@ function createCard(p) {
   );
 
   return `
-    <div class="pcard" style="--ac:${p.accent_color || '#3b82f6'}">
+    <div class="pcard" style="--ac:${color}">
       <div class="pcard-glow"></div>
       <div class="pcard-top">
         <div class="pcard-logo">
-          <img src="${p.image_url}" alt="${p.name}">
+          <img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}">
         </div>
       </div>
-      <h3>${title}</h3>
-      <p>${p.description || ''}</p>
+      <h3>${escapeHtml(title)}</h3>
+      <p>${escapeHtml(p.description)}</p>
       <ul>${features}</ul>
       <div class="pcard-footer">
         <span>Desde <strong>$${Number(p.price).toLocaleString('es-CO')}</strong>/mes</span>
         <div class="btn-container">
-          <a href="https://wa.me/573208339595?text=${whatsappText}" target="_blank">
+          <a href="https://wa.me/573208339595?text=${whatsappText}" target="_blank" rel="noopener noreferrer">
             COMPRAR
           </a>
         </div>

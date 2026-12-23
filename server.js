@@ -12,7 +12,8 @@ app.use(express.static('public'));
 // Ruta que usará tu frontend
 app.get('/api/movies/popular', async (req, res) => {
   try {
-    const page = req.query.page || 1;
+    // Solo números enteros entre 1 y 500 (límite de TMDB)
+    const page = Math.min(Math.max(parseInt(req.query.page, 10) || 1, 1), 500);
 
     const response = await fetch(
       `https://api.themoviedb.org/3/movie/popular?api_key=${process.env.TMDB_KEY}&language=es-ES&page=${page}`
