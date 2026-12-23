@@ -317,9 +317,7 @@ if (window.innerWidth > 768) {
 }
 
 
-/* ════════════════════════════════════════
-   SUPABASE PRODUCTS (DINÁMICO)
-════════════════════════════════════════ */
+/* SUPABASE PRODUCTS (DINÁMICO) */
 
 const SUPABASE_URL = 'https://kafrkgqjmzbqwddmobzj.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_jaPaWpGxkYhXN_HHvKA3JA_L9DUQOg6';
